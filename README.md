@@ -1,4 +1,4 @@
-# CS143-Final
+# CS143 Final Project
 ## WASFA Financial Aid Estimator
 This is a project that estimates the total aid that a student may be elegible to receive from WASFA. This estimator also takes into account some additional factors, such as whether or not the student enrolled in college bound. 
 
