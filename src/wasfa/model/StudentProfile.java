@@ -1,5 +1,3 @@
-package wasfa.model;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -13,11 +11,11 @@ public class StudentProfile {
     private boolean collegeBoundScholar;
     private boolean hasFelonyConviction;
     private List<Benefit> benefits;
-    private String academicCalendar;
+    private Term academicCalendar;
 
     public StudentProfile(School schoolChoice, int householdSize, double estimatedIncome,
             double credits, double gpa, boolean collegeBoundScholar, boolean hasFelonyConviction,
-            List<Benefit> benefits, String academicCalendar) {
+            List<Benefit> benefits, Term academicCalendar) {
 
         this.schoolChoice = schoolChoice;
         this.householdSize = householdSize;
@@ -76,7 +74,7 @@ public class StudentProfile {
         return benefits;
     }
 
-    public String getAcademicCalendar() {
+    public Term getAcademicCalendar() {
         return academicCalendar;
     }
 }

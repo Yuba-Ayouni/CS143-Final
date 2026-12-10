@@ -1,11 +1,9 @@
-package wasfa.model;
-
 import java.util.HashMap;
 
 public abstract class WasfaCalculator {
 
-    public static final String quarter = "Quarter";
-    public static final String semester = "Semester";
+    public static final Term quarter = Term.Quarter;
+    public static final Term semester = Term.Semester;
 
     public static final double publicCBIncome = 500.0;
 
@@ -16,6 +14,7 @@ public abstract class WasfaCalculator {
     protected static final HashMap<Integer, Integer> MFI_75_Caps = createMFI75Map();
     protected static final HashMap<Integer, Integer> MFI_100_Caps = createMFI100Map();
 
+    //HashMap with list of schools and their max WASFA
     private static HashMap<School, Double> createSchoolGrantMap() {
         HashMap<School, Double> map = new HashMap<>();
 
@@ -30,6 +29,9 @@ public abstract class WasfaCalculator {
         return map;
     }
 
+    //Max amount of income per size of household to fit within the 60% MFI Cap
+    //Same logic applies for the other HashMaps
+    //MFI at or below 60% means eligible for full WASFA
     private static HashMap<Integer, Integer> createMFI60Map() {
         HashMap<Integer, Integer> map = new HashMap<>();
 
@@ -44,7 +46,8 @@ public abstract class WasfaCalculator {
 
         return map;
     }
-
+    
+    //MFI between 61% and 65% means eligible for 60% WASFA
     private static HashMap<Integer, Integer> createMFI65Map() {
         HashMap<Integer, Integer> map = new HashMap<>();
 
@@ -60,6 +63,7 @@ public abstract class WasfaCalculator {
         return map;
     }
 
+    //MFI between 66% and 70% means eligible for 50% WASFA
     private static HashMap<Integer, Integer> createMFI70Map() {
         HashMap<Integer, Integer> map = new HashMap<>();
 
@@ -75,6 +79,7 @@ public abstract class WasfaCalculator {
         return map;
     }
 
+    //MFI between 71% and 75% means eligible for 24.5% WASFA
     private static HashMap<Integer, Integer> createMFI75Map() {
         HashMap<Integer, Integer> map = new HashMap<>();
 
@@ -90,6 +95,7 @@ public abstract class WasfaCalculator {
         return map;
     }
 
+    //MFI between 76% and 100% means eligible for 10% WASFA
     private static HashMap<Integer, Integer> createMFI100Map() {
         HashMap<Integer, Integer> map = new HashMap<>();
 
@@ -113,6 +119,9 @@ public abstract class WasfaCalculator {
         return quarter.equals(profile.getAcademicCalendar()) ? 3 : 2;
     }
 
+    //Tests what term system is used (semester or quarter)
+    //Then tests the enrollment intensity by how many credits you're
+    //Enrolled in for the term (divide credits enrolled by 12, that's the multiplier)
     public double getEnrollmentMultiplier(double credits, int termsPerYear) {
         double minimumCredits = (termsPerYear == 3) ? 3.0 : 2.0;
 
@@ -140,6 +149,7 @@ public abstract class WasfaCalculator {
 
     protected abstract double getCollegeBoundCombinedMax(StudentProfile profile);
 
+    //Calculates the amount of money eligible with just the WA Grant
     public double calculateStandardWaGrantBase(StudentProfile profile) {
         int householdSize = Math.min(profile.getHouseholdSize(), 8);
         double income = profile.getEstimatedIncome();

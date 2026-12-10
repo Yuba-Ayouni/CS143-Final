@@ -1,5 +1,3 @@
-package wasfa.model;
-
 public class PrivateSchoolWasfaCalculator extends WasfaCalculator {
 
     private static final double private_CB_Max = 13452.0;

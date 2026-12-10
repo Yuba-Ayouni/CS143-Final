@@ -1,5 +1,3 @@
-package wasfa.model;
-
 public class PublicSchoolWasfaCalculator extends WasfaCalculator {
 
     @Override
