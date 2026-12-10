@@ -1,3 +1,5 @@
+package wasfa.model;
+
 import java.util.HashMap;
 
 public abstract class WasfaCalculator {

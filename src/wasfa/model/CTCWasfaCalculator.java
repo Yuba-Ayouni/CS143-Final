@@ -1,3 +1,5 @@
+package wasfa.model;
+
 public class CTCWasfaCalculator extends WasfaCalculator {
 
     private static final double CTC_CB_Max = 5595.0;
