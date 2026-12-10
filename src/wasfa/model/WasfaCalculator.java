@@ -1,3 +1,15 @@
+////
+// Name: Yuba Ayouni
+// Section: HXA
+// Program Name: WASFA Financial Aid Estimator
+//
+// Description: Abstract base class that stores WA Grant maximums and Median Family
+// Income (MFI) caps, determines College Bound eligibility and enrollment intensity,
+// and calculates a student's estimated per-term financial aid award.
+////
+
+package wasfa.model;
+
 import java.util.HashMap;
 
 public abstract class WasfaCalculator {

@@ -1,3 +1,16 @@
+////
+// Name: Yuba Ayouni
+// Section: HXA
+// Program Name: WASFA Financial Aid Estimator
+//
+// Description: Data storing class that stores a student's financial aid profile,
+// including school choice, household size, income, credits, GPA, College Bound
+// status (including felon status), academic calendar, and qualifying public 
+// assistance benefits.
+////
+
+package wasfa.model;
+
 import java.util.ArrayList;
 import java.util.List;
 

@@ -28,6 +28,7 @@ import wasfa.model.EstimateHistory;
 import wasfa.model.School;
 import wasfa.model.SchoolCatalog;
 import wasfa.model.StudentProfile;
+import wasfa.model.Term;
 import wasfa.model.WasfaCalculator;
 
 public class EstimateView extends VBox {
@@ -36,7 +37,7 @@ public class EstimateView extends VBox {
 
     private TextField nameField = new TextField();
     private ComboBox<String> schoolBox = new ComboBox<>();
-    private ComboBox<String> calendarBox = new ComboBox<>();
+    private ComboBox<Term> calendarBox = new ComboBox<>();
     private ComboBox<Integer> householdBox = new ComboBox<>();
     private TextField incomeField = new TextField();
     private TextField creditsField = new TextField();
